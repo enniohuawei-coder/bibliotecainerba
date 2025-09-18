@@ -1,0 +1,3094 @@
+/* ======================================================= */
+/* ------------------------------------------------------- */
+/* PROYECTO BIBLIOTECA INERBA                             */
+/* ------------------------------------------------------- */
+/* ======================================================= */
+
+/* ======================================================= */
+/* RESET BÁSICO Y VARIABLES GLOBALES */
+/* ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de colores */
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --dark-text: #343a40;
+    --light-background: #f0f2f5;
+
+    /* Bordes y transiciones */
+    --border-radius-small: 6px;
+    --border-radius-medium: 10px;
+    --border-radius-large: 12px;
+    --transition-speed: 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--dark-text);
+}
+
+/* ======================================================= */
+/* ESTILOS DE COMPONENTES REUTILIZABLES */
+/* ======================================================= */
+
+/* --- Estilos de los botones reutilizables --- */
+.btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-submit {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius-small);
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.btn-primary { background-color: var(--primary-color); }
+.btn-primary:hover { background-color: #0056b3; }
+
+.btn-success { background-color: var(--success-color); }
+.btn-success:hover { background-color: #218838; }
+
+.btn-danger { background-color: var(--danger-color); }
+.btn-danger:hover { background-color: #c82333; }
+
+.btn-secondary { background-color: var(--secondary-color); }
+.btn-secondary:hover { background-color: #5a6268; }
+
+/* --- Mensajes de alerta (éxito o error) --- */
+.mensaje {
+    margin: 10px auto;
+    width: 90%;
+    max-width: 400px;
+    padding: 12px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.mensaje.exito {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.mensaje.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* --- Contenedor general del formulario (aplicado a login, registro, modificar) --- */
+.form-container {
+    background-color: white;
+    padding: 40px 35px;
+    border-radius: var(--border-radius-medium);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+    animation: fadeIn 0.5s ease;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+.form-container h2 {
+    text-align: center;
+    color: var(--dark-text);
+    margin-bottom: 20px;
+}
+
+.form-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: var(--border-radius-small);
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* ======================================================= */
+/* ESTILOS ESPECÍFICOS DE CADA PÁGINA */
+/* ======================================================= */
+
+/* --- Estilos de la página de login (index.php) --- */
+.page-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('../img/fondo.jpg') no-repeat center center / cover;
+}
+
+.page-login .form-container {
+    max-width: 600px;
+}
+
+.page-login .login-logo {
+    display: block;
+    margin: 0 auto 5px;
+    max-width: 120px;
+    height: auto;
+}
+
+.page-login .enlaces-secundarios {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.page-login .enlaces-secundarios a {
+    display: inline-block;
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-size: 14px;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.page-login .enlaces-secundarios a:hover {
+    color: #0056b3;
+}
+
+/* --- Estilos de la página de registro (formulario.php) --- */
+.page-registro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('../img/fondo.jpg') no-repeat center center / cover;
+}
+.page-registro .form-container {
+    overflow-y: hidden;
+}
+
+/* --- Estilos del formulario de modificar usuarios (modificar.php) --- */
+.page-modificar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('../img/fondo.jpg') no-repeat center center / cover;
+}
+
+
+/* Estilos para los botones de "Guardar Cambios" y "Cancelar" */
+.page-modificar .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-modificar .form-actions button,
+.page-modificar .form-actions a {
+    flex: 1; /* Esto hace que ambos botones crezcan y ocupen el mismo espacio */
+    padding: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* --- Estilos de la página de usuarios registrados (usregistrado.php) --- */
+.page-usregistrado {
+    background: url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.page-usregistrado .titulo-tabla {
+    font-size: 2rem;
+    color: #1404f7;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: var(--border-radius-medium);
+}
+
+.page-usregistrado .contenedor-tabla {
+    width: 100%;
+    max-width: 900px;
+    overflow-x: auto;
+}
+
+.page-usregistrado .tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.page-usregistrado .tabla-usuarios thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.page-usregistrado .tabla-usuarios th,
+.page-usregistrado .tabla-usuarios td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+    white-space: nowrap;
+}
+
+.page-usregistrado .tabla-usuarios tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.page-usregistrado .volver {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.page-usregistrado .btn-volver {
+    background-color: var(--secondary-color);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background var(--transition-speed);
+}
+
+.page-usregistrado .btn-volver:hover {
+    background-color: #5a6268;
+}
+
+/* Estilos de botones de la tabla */
+.page-usregistrado .btn-modificar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color var(--transition-speed);
+    margin: 0 5px;
+}
+
+.page-usregistrado .btn-modificar:hover {
+    background-color: #0056b3;
+}
+
+.page-usregistrado .btn-eliminar {
+    background-color: #0056b3;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color var(--transition-speed);
+}
+
+.page-usregistrado .btn-eliminar:hover {
+    background-color: #004085;
+}
+/* Estilos de botones de la tabla */
+.page-usregistrado .btn-modificar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color var(--transition-speed);
+    margin: 0 5px;
+}
+
+.page-usregistrado .btn-modificar:hover {
+    background-color: #0056b3;
+}
+
+.page-usregistrado .btn-eliminar {
+    background-color: #0056b3;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color var(--transition-speed);
+}
+
+.page-usregistrado .btn-eliminar:hover {
+    background-color: #004085;
+}
+/* ======================================================= */
+/* ESTILOS GLOBALES Y DE LA PÁGINA DE INICIO */
+/* ======================================================= */
+.page-inicio {
+    background: url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding-top: 190px;
+}
+
+/* --- Estilos de la barra de navegación superior (BLANCA) --- */
+.top-nav-bar {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+}
+
+body:not(.page-inicio) .top-nav-bar {
+    display: none;
+}
+
+.top-nav-bar .menu-icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.top-nav-bar .nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.top-nav-bar .nav-links a,
+.top-nav-bar .dropdown-btn {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 8px 14px;
+    border-radius: 20px; 
+    transition: background 0.3s, border-color 0.3s;
+    cursor: pointer;
+    display: inline-flex; 
+    align-items: center;
+    gap: 8px; 
+    box-sizing: border-box; 
+}
+
+/* Estilo de hover para los botones */
+.top-nav-bar .nav-links a:hover,
+.top-nav-bar .dropdown-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #999; 
+}
+
+/* Estilo para los íconos dentro de los enlaces de navegación */
+.top-nav-bar .nav-links a i,
+.top-nav-bar .dropdown-btn i {
+    font-size: 1rem;
+    margin-right: 0; 
+}
+
+/* * ESTILOS REESTRUCTURADOS PARA EL ICONO DE LUPA Y LA BARRA DE BÚSQUEDA */
+.top-nav-bar .right-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.2rem; /* Tamaño base para los íconos del lado derecho */
+}
+
+/* ESTILOS DEL CAMPO DE BÚSQUEDA */
+.search-icon-btn {
+    cursor: pointer;
+    font-size: 1.5rem; /* Aumenta el tamaño de la lupa */
+}
+
+.search-container {
+    position: relative;
+    transition: all var(--transition-speed);
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    height: 38px;
+    display: flex;
+    align-items: center;
+}
+
+.search-container.active {
+    width: 250px;
+    opacity: 1;
+    margin-right: 10px;
+}
+
+.search-form {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.search-input {
+    border: none;
+    padding: 8px 15px;
+    width: 100%;
+    font-size: 1rem;
+    background-color: transparent;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-button {
+    background: none;
+    border: none;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: #555;
+    font-size: 1.2rem;
+    transition: color var(--transition-speed);
+}
+
+.search-button:hover {
+    color: #007bff;
+}
+
+
+/* --- Estilos de la cabecera principal (AZUL) --- */
+.top-header {
+    width: 100%;
+    background-color: #0056b3;
+    padding: 20px;
+    padding-bottom: 10px;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    z-index: 999;
+    box-shadow: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+.top-header.hidden {
+    transform: translateY(-100%);
+}
+
+.page-inicio .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.page-inicio .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-inicio .logo-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    object-fit: cover;
+}
+
+.page-inicio .title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.page-inicio .title-group h1 {
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.page-inicio .title-group h1 span {
+    color: #90caf9;
+}
+
+.page-inicio .bienvenida {
+    font-size: 14px;
+    margin-top: 2px;
+    color: #e0f7fa;
+}
+
+.page-inicio .top-right-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.page-inicio .institution-logos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-inicio .institution-logo {
+    width: 35px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.page-inicio .divider {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.page-inicio .logout-button-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+.page-inicio .logout-link {
+    background-color: #ff4d4d;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background var(--transition-speed);
+}
+
+.page-inicio .logout-link:hover {
+    background-color: #cc0000;
+}
+
+.page-inicio .main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.page-inicio .main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    transition: background var(--transition-speed);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.page-inicio .main-nav a:hover {
+    background-color: #003d80;
+}
+
+.page-inicio .main-nav a.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* --- Estilos del menú desplegable --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Estilos del menú desplegable */
+.dropdown-content {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background-color: #f8f9fa;
+    min-width: 220px;
+    z-index: 1000;
+    border-radius: 0 !important;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.top-nav-bar .dropdown .dropdown-content a {
+    display: block;
+    padding: 10px 15px;
+    color: #343a40;
+    text-decoration: none;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 500;
+    border-radius: 0 !important;
+}
+
+.dropdown-content a:hover {
+    background-color: #e2e6ea;
+    color: #1a1a1a;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown.show .dropdown-content {
+    display: flex;
+}
+
+/* --- Estilos del contenedor de búsqueda --- */
+.search-section {
+    width: 100%;
+    background: url('../img/fondo2.jpg') no-repeat center center;
+    background-size: cover;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+    margin-bottom: 20px;
+}
+
+.search-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.search-message h2 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.search-message p {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+}
+
+/* Estilos de la barra de búsqueda */
+.search-bar-container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.search-bar {
+    display: flex;
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--primary-color);
+}
+
+.search-input {
+    flex-grow: 1;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1rem;
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.95);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-button {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.search-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Estilos del carrusel --- */
+.carousel-container {
+    width: 100%;
+    margin-top: -1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+.carousel-slide img {
+    min-width: 100%;
+    flex-shrink: 0;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 24px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-speed);
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-btn.prev {
+    left: 20px;
+}
+
+.carousel-btn.next {
+    right: 20px;
+}
+
+/* --- Estilos del contenido principal (dentro del body de inicio) --- */
+.main-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto 0 auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+.content-section h2 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.content-section p,
+.content-section li {
+    color: #e0e0e0;
+}
+
+/* ==================================== */
+/* ESTILOS PARA LA ANIMACIÓN DE BIENVENIDA */
+/* ==================================== */
+#welcome-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #1f428a, #348dc7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 1s ease-out;
+}
+
+#welcome-animation.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#welcome-animation .welcome-message {
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+#welcome-animation .welcome-message h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 0;
+    animation: pulse 2s infinite;
+}
+
+#welcome-animation .welcome-message p {
+    font-size: 1.8em;
+    font-weight: 400;
+    margin: 0;
+    color: #131212;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.animated-image {
+    width: 200px;
+    height: auto;
+    margin-top: 30px;
+}
+
+/* ==================================== */
+/* MEDIA QUERIES PARA RESPONSIVE DESIGN */
+/* ==================================== */
+@media (max-width: 500px) {
+    .form-container {
+        padding: 20px;
+        max-width: 90%;
+        margin: 20px;
+    }
+}
+
+/* ======================================================= */
+/* ESTILOS PARA LA PÁGINA DE REGISTRAR LIBRO (RESPONSIVE) */
+/* ======================================================= */
+
+/* Estilos de la página completa */
+.page-registrar-libro {
+    overflow-y: auto; /* Permite el scroll si el contenido es muy largo */
+    background: url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Usa min-height para que se ajuste a todo el contenido */
+    margin: 0;
+    padding: 20px; /* Agrega padding para que el contenido no toque los bordes */
+}
+
+/* Contenedor principal del formulario */
+.form-container-registro {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 850px;
+    text-align: left;
+    transition: transform 0.5s ease-out;
+}
+
+/* Título del formulario */
+.form-container-registro h2 {
+    text-align: center;
+    color: #0056b3;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.form-container-registro h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Estructura de la cuadrícula principal (2 columnas) */
+.formulario-registro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas en pantallas grandes */
+    gap: 30px;
+    width: 100%;
+}
+
+/* Campos que deben ocupar todo el ancho */
+.formulario-registro-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+/* Estilos de los campos de entrada */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Estilo del botón de envío */
+.formulario-registro-grid .btn-submit {
+    width: 100%;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.formulario-registro-grid .btn-submit:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+}
+.formulario-registro-grid .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-edit {
+    display: inline-block;
+    padding: 15px 25px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #5bc0de; /* Un color azul claro para diferenciarlo */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.btn-edit:hover {
+    background-color: #31b0d5;
+    transform: translateY(-2px);
+}
+
+.formulario-registro-grid .form-actions .btn-submit,
+.formulario-registro-grid .form-actions .btn-edit {
+    flex: 1;
+}
+/* ======================================================= */
+/* MEDIA QUERIES PARA ADAPTAR EL FORMULARIO */
+/* ======================================================= */
+
+@media (max-width: 768px) {
+    /* En pantallas de 768px o menos, el diseño cambia a una sola columna */
+    .formulario-registro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container-registro {
+        padding: 20px; /* Reducción de padding para más espacio */
+        max-width: 95%; /* Ocupa casi todo el ancho disponible */
+    }
+
+    .form-group label {
+        font-size: 0.9rem; /* Reduce el tamaño de la fuente de las etiquetas */
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 0.9rem; /* Reduce el tamaño de la fuente de los campos */
+    }
+}
+/* Estilos para el botón de "volver a inicio" como en la imagen */
+.enlace-volver-inicio {
+    background-color: #007bff; 
+    border-radius: 50%;
+    color: white; 
+    width: 60px; 
+    height: 60px;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    text-decoration: none; 
+    position: fixed;
+    bottom: 20px; 
+    right: 20px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    z-index: 100;
+    transition: transform 0.2s ease-in-out;
+}
+
+.enlace-volver-inicio:hover {
+    transform: scale(1.1); 
+}
+
+.enlace-volver-inicio i {
+    font-size: 32px;
+    transform: translateX(4px); 
+}
+/* ======================================================= */
+/* ESTILOS PARA LA PÁGINA DE PRÉSTAMOS */
+/* ======================================================= */
+
+.page-prestamo {
+    background: url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 600px;
+    text-align: left;
+    transition: transform 0.5s ease-out;
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #0056b3; /* Tu color primario */
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.form-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color, #007bff);
+    border-radius: 2px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+    font-size: 1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color, #007bff);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: var(--primary-color, #007bff);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Media Queries --- */
+@media (max-width: 576px) {
+    .form-container {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+}
+/* Estilos para los mensajes de alerta (flash messages) */
+.mensaje-alerta {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.mensaje-alerta.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.mensaje-alerta.exito {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+/* Estilo para el contenedor del mensaje */
+.mensaje-alerta.barra {
+    position: fixed; /* La fija en la parte superior */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1050;
+    transition: transform 0.3s ease-out;
+    transform: translateY(-100%); /* Inicialmente fuera de la pantalla */
+    animation: slideDown 0.5s forwards; /* Animación de entrada */
+}
+
+/* Colores para el mensaje de éxito */
+.mensaje-alerta.exito {
+    background-color: #388e3c;
+    color: #ffffff;
+}
+
+/* Colores para el mensaje de error */
+.mensaje-alerta.error {
+    background-color: #d32f2f;
+    color: #ffffff;
+}
+
+/* Animación de entrada */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+/* Estilos para el enlace de volver a inicio */
+.enlace-volver-inicio {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #1a57c0; /* Un azul más oscuro y visible */
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.enlace-volver-inicio:hover {
+    color: #123d8c; /* Un azul más oscuro para el efecto hover */
+}
+
+.enlace-volver-inicio i {
+    margin-right: 8px;
+}
+/* Estilos para el botón de "volver a inicio" como en la imagen */
+.enlace-volver-inicio {
+    background-color: #007bff; /* Color de fondo azul */
+    border-radius: 50%; /* Lo hace circular */
+    color: white; /* Color del ícono y el texto */
+    width: 60px; /* Ancho del círculo */
+    height: 60px; /* Alto del círculo */
+    display: flex; /* Para centrar el ícono */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    text-decoration: none; /* Elimina el subrayado del enlace */
+    position: fixed; /* Lo fija en una posición de la pantalla */
+    bottom: 20px; /* Distancia desde la parte inferior */
+    right: 20px; /* Distancia desde la derecha */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para darle profundidad */
+    z-index: 100;
+    transition: transform 0.2s ease-in-out;
+}
+
+.enlace-volver-inicio:hover {
+    transform: scale(1.1); /* Efecto de crecimiento al pasar el cursor */
+}
+
+.enlace-volver-inicio i {
+    font-size: 32px; /* Tamaño del ícono */
+    transform: translateX(4px); /* Ajuste para centrarlo perfectamente */
+}
+/* ======================================================= */
+/* ESTILOS PARA LA PÁGINA DE DEVOLUCIONES */
+/* ======================================================= */
+
+.page-devolver {
+    background: url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.form-devolver-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 600px;
+    text-align: left;
+    transition: transform 0.5s ease-out;
+}
+
+.form-devolver-container h2 {
+    text-align: center;
+    color: #0056b3;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.form-devolver-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color, #007bff);
+    border-radius: 2px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+    font-size: 1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color, #007bff);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.btn-devolver {
+    width: 100%;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: var(--primary-color, #007bff);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn-devolver:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Media Queries --- */
+@media (max-width: 576px) {
+    .form-devolver-container {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+}
+/* Estilos para el botón de "volver a inicio" como en la imagen */
+.enlace-volver-inicio {
+    background-color: #007bff; /* Color de fondo azul */
+    border-radius: 50%; /* Lo hace circular */
+    color: white; /* Color del ícono y el texto */
+    width: 60px; /* Ancho del círculo */
+    height: 60px; /* Alto del círculo */
+    display: flex; /* Para centrar el ícono */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    text-decoration: none; /* Elimina el subrayado del enlace */
+    position: fixed; /* Lo fija en una posición de la pantalla */
+    bottom: 20px; /* Distancia desde la parte inferior */
+    right: 20px; /* Distancia desde la derecha */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para darle profundidad */
+    z-index: 100;
+    transition: transform 0.2s ease-in-out;
+}
+
+.enlace-volver-inicio:hover {
+    transform: scale(1.1); /* Efecto de crecimiento al pasar el cursor */
+}
+
+.enlace-volver-inicio i {
+    font-size: 32px; /* Tamaño del ícono */
+    transform: translateX(4px); /* Ajuste para centrarlo perfectamente */
+}
+/* ======================================== */
+/* ESTILOS PARA LA PÁGINA ADMINISTRAR LIBROS */
+/* ======================================== */
+.page-administrar-libros {
+    background-image: url('../img/FONDO.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box; /* Asegura que el padding no afecte el tamaño total */
+}
+
+.page-administrar-libros .container {
+    background: rgba(255, 255, 255, 0.9); /* Fondo semi-transparente para que se vea la imagen */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 0 auto; /* Centra el contenedor */
+    max-width: 1200px;
+}
+
+.page-administrar-libros h2 {
+    text-align: center;
+    color: #1f428a;
+    font-size: 2.2em; /* Título un poco más pequeño */
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+    text-transform: capitalize; /* Convierte solo la primera letra en mayúscula */
+}
+.page-administrar-libros h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #348dc7;
+    border-radius: 2px;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9em;
+}
+
+table thead {
+    background-color: #1f428a;
+    color: #ffffff;
+}
+
+table th,
+table td {
+    padding: 15px 20px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+table th:first-child {
+    border-top-left-radius: 10px;
+}
+
+table th:last-child {
+    border-top-right-radius: 10px;
+}
+
+table td {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+table tbody tr:hover {
+    background-color: #e9ecef;
+    transition: background-color 0.3s ease;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.btn-editar,
+.btn-eliminar {
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-editar {
+    background-color: #348dc7;
+}
+
+.btn-eliminar {
+    background-color: #dc3545;
+}
+
+.btn-editar:hover,
+.btn-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.back-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.back-link a {
+    color: #1f428a;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.back-link a:hover {
+    color: #348dc7;
+}
+
+.back-link a i {
+    margin-right: 8px;
+}
+
+/* ======================================== */
+/* ESTILOS PARA LA PÁGINA EDITAR LIBRO */
+/* ======================================== */
+.page-editar-libro {
+    background-image: url('../img/fondo.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.page-editar-libro .form-container-registro {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 850px;
+}
+
+.page-editar-libro h2 {
+    text-align: center;
+    color: #1f428a;
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.page-editar-libro h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #348dc7;
+    border-radius: 2px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-size: 1em;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #348dc7;
+    box-shadow: 0 0 0 3px rgba(52, 141, 199, 0.25);
+}
+
+.btn-submit {
+    background-color: #348dc7;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 12px 24px;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #1f428a;
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #6c757d;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+/* Estilos para el contenedor de la búsqueda usando un ID */
+#search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Estilos del campo de texto */
+#search-container input[type="text"] {
+    width: 300px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease-in-out;
+}
+
+#search-container input[type="text"]:focus {
+    border-color: #007bff;
+}
+
+/* Estilos del botón de búsqueda */
+#search-container button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: -40px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#search-container button:hover {
+    background-color: #0056b3;
+}
+/* ==================================== */
+/* Estilos para la página de Libros Disponibles */
+/* ==================================== */
+
+/* Estilos de la cuadrícula principal */
+.page-libros-disponibles .libros-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+/* Estilos de cada tarjeta de libro */
+.page-libros-disponibles .libro-item {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.page-libros-disponibles .libro-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para el contenido dentro de la tarjeta */
+.page-libros-disponibles .libro-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.page-libros-disponibles .libro-portada,
+.page-libros-disponibles .libro-sin-portada {
+    width: 100%;
+    height: 200px;
+    object-fit: contain; 
+    border-bottom: 1px solid #eee;
+    padding: 10px;
+}
+
+.page-libros-disponibles .libro-sin-portada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    background-color: #f5f5f5;
+    font-style: italic;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* Estilos para los detalles del libro */
+.page-libros-disponibles .libro-detalles {
+    padding: 15px;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page-libros-disponibles .libro-detalles p {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.page-libros-disponibles .libro-detalles strong {
+    color: #333;
+}
+
+/* Nuevo estilo para la descripción con límite de líneas */
+.page-libros-disponibles .libro-detalles .descripcion-corta {
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Limita el texto a 3 líneas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+    line-clamp: 3; /* Versión estándar para compatibilidad futura */
+}
+
+.page-libros-disponibles .libro-detalles a.enlace-pdf {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.page-libros-disponibles .libro-detalles a.enlace-pdf:hover {
+    background-color: #0056b3;
+}
+/* Estilos para la descripción limitada (por defecto) */
+.libro-detalles .descripcion-corta {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Estilos para la descripción cuando está expandida */
+.libro-detalles .descripcion-corta.expandida {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* Estilo del contenedor principal del modal (la superposición) */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(5px); /* Efecto de desenfoque */
+    z-index: 1000;
+    display: flex; /* Utiliza Flexbox para centrar el contenido */
+    justify-content: center;
+    align-items: center;
+    visibility: hidden; /* Por defecto, oculto */
+    opacity: 0; /* Por defecto, transparente */
+    transition: visibility 0s 0.3s, opacity 0.3s ease-in-out;
+}
+
+/* Estilo para mostrar el contenedor del modal */
+.modal-container.show {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.3s ease-in-out;
+}
+
+/* Estilo para la tarjeta del libro dentro del modal */
+.libro-item.fullscreen {
+    position: relative; /* Cambia a 'relative' para no tener conflictos */
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    overflow-y: auto;
+    
+    /* Evita que los :hover de la tarjeta padre causen problemas */
+    transform: scale(1);
+    transition: transform 0.3s ease-in-out;
+}
+/* Estilos para el botón "Ver más..." */
+.ver-mas-btn {
+    display: inline-block;
+    margin-top: 5px;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-decoration: none;
+}
+/* ======================================== */
+/* ESTILOS PARA LA PÁGINA HISTORIAL DE PRESTAMOS*/
+/* ======================================== */
+/* Estilos para el color de la tabla */
+.styled-table thead tr {
+    background-color: #0056b3; /* Azul más oscuro */
+    color: #ffffff;
+}
+
+.styled-table tbody tr:last-of-type {
+    border-bottom: 2px solid #0056b3;
+}
+
+/* Solución definitiva para la barra de búsqueda */
+#search-bar {
+    display: flex; /* Asegura que la barra de búsqueda se muestre en una fila */
+    justify-content: center; /* Centra horizontalmente el contenido */
+    align-items: center; /* Alinea los elementos verticalmente */
+    gap: 10px; /* Añade espacio entre el campo de texto y el botón */
+    margin-bottom: 20px; /* Crea espacio debajo de la barra de búsqueda */
+}
+
+#search-bar input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 60%;
+    max-width: 400px;
+    font-size: 16px;
+}
+
+#search-bar button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+/* Estilos para el estado (Más específicos) */
+.styled-table .estado-prestado {
+    color: #dc3545 !important; /* Rojo */
+    font-weight: bold;
+}
+
+.styled-table .estado-devuelto {
+    color: #28a745 !important; /* Verde */
+    font-weight: bold;
+}
+/* Estilos para el botón de "volver a inicio" en la página de historial */
+.enlace-volver-inicio-historial {
+    background-color: #007bff; /* Color de fondo azul */
+    border-radius: 50%; /* Lo hace circular */
+    color: white; /* Color del ícono */
+    width: 45px; /* Ancho más pequeño */
+    height: 45px; /* Alto más pequeño */
+    display: flex; /* Para centrar el ícono */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    text-decoration: none; /* Elimina el subrayado del enlace */
+    position: fixed; /* Lo fija en una posición de la pantalla */
+    top: 20px; /* Distancia desde la parte superior */
+    right: 20px; /* Distancia desde la derecha */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para darle profundidad */
+    z-index: 100;
+    transition: transform 0.2s ease-in-out;
+}
+
+.enlace-volver-inicio-historial:hover {
+    transform: scale(1.1); /* Efecto de crecimiento al pasar el cursor */
+}
+
+.enlace-volver-inicio-historial i {
+    font-size: 24px; /* Tamaño del ícono, más pequeño que el anterior */
+    transform: translateX(1px); /* Ajuste para centrar el ícono */
+}
+/* ==================================== */
+/* Estilos generales para la página de libros y géneros */
+/* ==================================== */
+
+.page-libros .section-title {
+    color: #000000;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    /* Se elimina la sombra del texto para evitar errores de sintaxis en VSC. */
+    text-shadow: none; 
+}
+
+/* --- Cuadrícula de Libros --- */
+
+.page-libros .libros-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+.page-libros .libro-item {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.page-libros .libro-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.page-libros .libro-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* --- Portada del Libro --- */
+
+.page-libros .libro-portada-container {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.page-libros .libro-portada,
+.page-libros .libro-sin-portada {
+    width: 150px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.page-libros .libro-sin-portada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    background-color: #f5f5f5;
+    font-style: italic;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* --- Detalles del Libro --- */
+
+.page-libros .libro-detalles {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page-libros .libro-detalles p {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.page-libros .libro-detalles strong {
+    color: #333;
+}
+
+/* --- Descripción con Scroll --- */
+
+.page-libros .libro-descripcion-container {
+    max-height: 150px; 
+    overflow-y: auto !important;
+    margin-bottom: 10px;
+}
+
+.page-libros .libro-detalles .descripcion-corta {
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+}
+
+/* --- Enlace PDF y Botón "Ver más" --- */
+
+.page-libros .libro-detalles a.enlace-pdf {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.page-libros .libro-detalles a.enlace-pdf:hover {
+    background-color: #0056b3;
+}
+
+.ver-mas-btn {
+    display: inline-block;
+    margin-top: 5px;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* --- Estilos del Modal (pop-up) --- */
+
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.3s, opacity 0.3s ease-in-out;
+}
+
+.modal-container.show {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.3s ease-in-out;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease-in-out;
+}
+
+.modal-container.show .modal-content {
+    transform: translateY(0);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+/* --- Detalles del Libro en el Modal --- */
+
+#modal-libro-details h3 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+#modal-libro-details p {
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+#modal-libro-details strong {
+    color: #333;
+}
+
+#modal-libro-details .modal-portada {
+    display: block;
+    margin: 0 auto 20px;
+    max-width: 200px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+/* ==================================== */
+/* Estilos para la página de Interactivos */
+/* ==================================== */
+
+.interactivos-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 20px;
+    margin: 30px auto;
+}
+
+.interactivo-item {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 300px;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.interactivo-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.interactivo-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.interactivo-item h3 {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.interactivo-item p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.enlace-interactivo {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.enlace-interactivo:hover {
+    background-color: #0056b3;
+}
+/* ==================================== */
+/* Estilos para los títulos de la página de Interactivos */
+/* ==================================== */
+
+/* Estilo para el título principal "Libros y Actividades Interactivas" */
+.page-libros .section-title {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+    font-size: 2.8em;
+    color: #0411c5; /* Color blanco para contraste con el fondo */
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    /* Efecto de sombra para que resalte */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Estilo para los subtítulos de sección, como "Libros con elementos multimedia" */
+.page-libros .interactivo-seccion h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.8em;
+    color: #2c3e50; /* Un azul oscuro elegante */
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Decoración de línea debajo de los subtítulos h3 */
+.interactivo-seccion h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: #3498db; /* Un azul vibrante */
+    border-radius: 2px;
+}
+
+/* Estilo para los títulos de los elementos interactivos, como "La historia a través de los videos" */
+.interactivo-item h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.3em;
+    color: #34495e; /* Gris oscuro para el cuerpo del contenido */
+    margin-bottom: 10px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Ajuste general para el contenedor de la sección */
+.interactivo-seccion {
+    margin-bottom: 50px;
+}
+/*ESTILOS PARA LOS MODALES DE INTERACTIVOS*/
+/* Estilos para que el botón "Escuchar descripción" se vea como un enlace */
+#audio-arte-btn {
+    background-color: transparent !important;
+    color: #0411c5 !important;
+    border: none !important;
+    padding: 0;
+    margin-top: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    text-decoration: underline;
+    display: inline-block;
+    cursor: pointer;
+    transition: none;
+}
+
+#audio-arte-btn:hover {
+    color: #0d285a !important;
+    background-color: transparent !important;
+}
+
+#audio-arte-btn i {
+    margin-right: 5px;
+}
+/* Nuevos estilos para el reproductor de audio flotante en la esquina superior izquierda */
+#audio-arte-btn {
+    background-color: transparent !important;
+    color: #0411c5 !important;
+    border: none !important;
+    padding: 0;
+    margin-top: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    text-decoration: underline;
+    display: inline-block;
+    cursor: pointer;
+    transition: none;
+}
+
+#audio-arte-btn:hover {
+    color: #0d285a !important;
+    background-color: transparent !important;
+}
+
+#audio-arte-btn i {
+    margin-right: 5px;
+}
+/* Nuevos estilos para el reproductor de audio flotante */
+#audio-player-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 300px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: none; /* Oculto por defecto */
+    z-index: 1000;
+    cursor: grab;
+    /* Aseguramos un espacio para que el botón de cerrar no se superponga al audio */
+    padding-top: 30px;
+}
+
+#audio-player-container.grabbing {
+    cursor: grabbing;
+}
+
+#audio-player-container .close-audio-player {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    z-index: 1001; /* Asegura que el botón esté siempre encima */
+}
+
+#audio-player-container .close-audio-player i {
+    font-size: 20px;
+}
+
+#audio-player-container #audio-embed {
+    width: 100%;
+}
+
+#audio-player-container #audio-embed audio {
+    width: 100%;
+}
+/* Estilos para el carrusel de la galería */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carousel-item {
+    min-width: 100%;
+    box-sizing: border-box;
+    display: flex; /* Utiliza flexbox para alinear el contenido */
+    flex-direction: column; /* Organiza los elementos en columna */
+    align-items: center; /* Centra horizontalmente los elementos */
+}
+
+.carousel-item img {
+    max-width: 60%;
+    height: auto;
+    border-radius: 8px 8px 0 0; /* Bordes redondeados solo en la parte superior */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+.carousel-description-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 60%; /* Ajusta el ancho para que coincida con la imagen */
+    margin: 0 auto;
+}
+
+.carousel-description-content h4 {
+    margin: 0;
+    font-size: 1.5em; /* Aumenta el tamaño para que se vea más grande */
+    font-weight: bold;
+    color: #333;
+    font-family: 'Georgia', serif; /* Cambia el estilo de fuente */
+}
+
+.carousel-description-content p {
+    margin: 10px 0 0;
+    font-size: 1em;
+    color: #666;
+    line-height: 1.5;
+    font-family: 'Helvetica Neue', sans-serif; /* Cambia el estilo de fuente */
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    z-index: 100;
+}
+
+.carousel-btn.prev-btn {
+    left: 10px;
+}
+
+.carousel-btn.next-btn {
+    right: 10px;
+}
+
+.carousel-dots {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.carousel-dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.carousel-dot.active {
+    background-color: #717171;
+}
+/* Estilos para el modal del juego */
+.game-content {
+    background-color: #fff;
+    padding: 30px; /* Aumentamos el padding para más espacio */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 700px; /* Hacemos el modal más grande */
+}
+
+.game-content h4 {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.game-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-option-btn {
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.game-option-btn:hover {
+    background-color: #d0d0d0;
+}
+
+.game-option-btn.correct {
+    background-color: #4CAF50; /* Verde para la respuesta correcta */
+    color: white;
+}
+
+.game-option-btn.wrong {
+    background-color: #f44336; /* Rojo para la respuesta incorrecta */
+    color: white;
+}
+
+.game-feedback {
+    margin-top: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.game-footer {
+    margin-top: 20px;
+}
+/* Estilos para el modal de la aventura interactiva */
+.historia-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    max-width: 800px;
+}
+.historia-content img {
+    max-width: 30%; /* Reduce el tamaño de la imagen al 50% de su contenedor */
+    height: auto;
+    display: block;
+    margin: 0 auto 20px; /* Centra la imagen y agrega un margen inferior */
+}
+.historia-content h4 {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #0411c5;
+    padding-bottom: 10px;
+}
+
+.historia-content p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.historia-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.historia-opcion-btn {
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 15px 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    text-align: left;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.historia-opcion-btn:hover {
+    background-color: #0411c5;
+    color: white;
+}
+/* Posición de la "x" (Botón de Cierre) */
+.close-modal-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+.close-modal-btn:hover,
+.close-modal-btn:focus {
+    color: #000;
+}
+.organos-constructor {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px; /* Reducido el espacio entre los contenedores */
+}
+
+.organos-body {
+    position: relative;
+    width: 75%; /* Aumentado el ancho para una imagen de fondo más grande */
+    height: 700px; /* Aumentada la altura para que la imagen de fondo sea más grande */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 2px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.organos-parts {
+    width: 20%; /* Reducido el ancho para un contenedor más pequeño */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Reducido el espacio entre los órganos */
+    padding: 5px; /* Reducido el padding */
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.organos-part {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5px; /* Reducido el padding */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: grab;
+    transition: transform 0.2s ease-in-out;
+    width: 100%;
+}
+
+.organo-imagen-draggable {
+    width: 60px; /* Reducido el tamaño de las imágenes */
+    height: 60px;
+    object-fit: contain;
+    cursor: grab;
+}
+
+.organo-imagen-draggable:active {
+    cursor: grabbing;
+}
+
+.organos-dropzone .dropped-organo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+}
+
+.organos-part-description {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px;
+    font-size: 0.8em;
+    text-align: center;
+    border-radius: 0 0 10px 10px;
+}
+
+.organos-part:hover .organos-part-description {
+    display: block;
+}
+
+.organos-dropzone {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px dashed #999;
+    border-radius: 50%;
+}
+
+.organos-dropzone.correct {
+    border-color: green;
+    border-style: solid;
+}
+
+.organos-dropzone.wrong {
+    border-color: red;
+}
+
+/* --- Estilos para la simulación de Poemas --- */
+.poemas-creator {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.poemas-creator h4 {
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+.poemas-creator .poemas-input {
+    margin-bottom: 20px;
+}
+
+.poemas-creator .poemas-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.poemas-creator .poemas-input input {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.poemas-creator #generar-poema-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.poemas-creator #generar-poema-btn:hover {
+    background-color: #45a049;
+}
+
+.poemas-creator .poema-resultado {
+    margin-top: 30px;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    font-style: italic;
+    color: #333;
+    min-height: 100px;
+}
+
+.poemas-creator .poema-resultado p {
+    margin: 5px 0;
+}
+/* ==================================== */
+/* Estilos para la pagina de noticias(noticias.php) */
+/* ==================================== */
+
+.noticias-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.noticias-container h1 {
+    font-size: 2.5em;
+    color: #0d285a;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.grid-noticias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-noticia {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+
+.card-noticia:hover {
+    transform: translateY(-10px);
+}
+
+.card-noticia img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h2 {
+    font-size: 1.5em;
+    margin-top: 0;
+    color: #0d285a;
+}
+
+.card-content .fecha {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.card-content .resumen {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.btn-leer-mas {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-leer-mas:hover {
+    background-color: #0056b3;
+}
+/* Estilos para el modal (superposición) */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.3s, opacity 0.3s ease-in-out;
+}
+
+/* Estilo para mostrar el modal */
+.modal-container.show {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.3s ease-in-out;
+}
+
+/* Contenido del modal */
+.modal-content {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Botón para cerrar el modal */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+.gallery-content {
+    position: relative;
+    text-align: center;
+}
+
+.gallery-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.gallery-description {
+    text-align: center;
+    color: #333;
+}
+
+.gallery-description h4 {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.gallery-description p {
+    margin: 5px 0 0;
+    font-style: italic;
+    font-size: 1em;
+}
+
+.gallery-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.prev-btn {
+    left: 10px;
+}
+
+.next-btn {
+    right: 10px;
+}
+/* ==================================== */
+/* Estilos para el formulario de usuarios(usuarios.php) */
+/* ==================================== */
+
+/* Selectores específicos para la página de usuarios */
+.usuarios-page {
+    background: url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centrar verticalmente el contenido */
+    padding: 40px 20px;
+}
+
+/* Contenedor principal para centrar el formulario */
+.usuarios-page .form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4); /* Capa oscura sobre la imagen */
+}
+
+/* Estilos del contenedor del formulario */
+.usuarios-page .form-container {
+    background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco semitransparente */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 700px;
+    backdrop-filter: blur(5px);
+    text-align: center;
+}
+
+/* Título del formulario */
+.usuarios-page .form-title {
+    font-size: 2em;
+    font-weight: 700;
+    color: #007bff; /* Color azul para un toque moderno */
+    margin-bottom: 20px;
+}
+
+/* Grupo de entrada para cada campo */
+.usuarios-page .input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.usuarios-page .input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.usuarios-page .input-group input,
+.usuarios-page .input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+.usuarios-page .input-group input:focus,
+.usuarios-page .input-group select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+/* Estilos del botón de envío */
+.usuarios-page .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.usuarios-page .submit-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Nuevo estilo para dividir el formulario en dos columnas */
+.usuarios-page .form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Espacio entre las columnas y las filas */
+    justify-content: space-between;
+}
+
+.usuarios-page .form-grid .input-group {
+    flex: 1 1 calc(50% - 10px); /* Cada grupo ocupa el 50% menos la mitad del gap */
+    margin-bottom: 0; /* Elimina el margen inferior para que el gap lo controle */
+}
+
+.usuarios-page .form-grid .input-group:last-of-type {
+    flex: 1 1 100%;
+}
+
+/* Estilos para dispositivos móviles para que los campos vuelvan a ser de una columna */
+@media (max-width: 600px) {
+    .usuarios-page .form-grid .input-group {
+        flex: 1 1 100%;
+    }
+}
+
+/* Estilos para los mensajes de éxito y error */
+.usuarios-page .success-message {
+    color: #28a745;
+    font-weight: bold;
+    margin-top: 20px;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.usuarios-page .error-message {
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 20px;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 12px;
+    border-radius: 8px;
+}
